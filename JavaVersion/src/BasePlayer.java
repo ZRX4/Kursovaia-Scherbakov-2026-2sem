@@ -69,5 +69,11 @@ public abstract class BasePlayer implements PlayerAction {
     }
 
 
+    @Override
+    public String toString()
+    {
+        return describe();
+    }
+
 
 }
