@@ -78,3 +78,8 @@ BasePlayer::~BasePlayer()
 {
 	std::cout << "[BasePlayer dtor] " << m_name << "\n";
 }
+
+std::ostream& operator<<(std::ostream& out, const BasePlayer& player)
+{
+	return out << player.Describe();
+}

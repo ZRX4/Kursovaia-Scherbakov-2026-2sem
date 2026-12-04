@@ -2,6 +2,7 @@
 #include <string>
 #include <string_view>
 #include <memory>
+#include <iosfwd>
 #include "i_betting_strategy.hpp"
 
 class BasePlayer 
@@ -21,7 +22,6 @@ public:
 	void SitDown(BasePlayer& other) const;
 
 	void SetStrategy(std::unique_ptr<IBettingStrategy> strategy);
-	
 	
 
 	//геттеры
@@ -56,4 +56,4 @@ protected:
 
 };
 
-
+std::ostream& operator<<(std::ostream& out, const BasePlayer& player);
