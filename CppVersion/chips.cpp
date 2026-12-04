@@ -44,5 +44,5 @@ Chips operator*(int factor, Chips chips)
 
 std::ostream& operator<<(std::ostream& out, const Chips& chips)
 {
-	return out << chips.m_amount << " фишек";
+	return out << chips.m_amount << "фишек";
 }

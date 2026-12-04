@@ -15,7 +15,7 @@ public:
 class PassiveStrategy : public IBettingStrategy
 {
 public:
-	int CalculateBet(int currentBet, int /*stack*/) const override
+	int CalculateBet(int currentBet, int stack) const override
 	{
 		return currentBet; // Просто коллирует
 	}
