@@ -3,6 +3,7 @@
 #include <iostream>
 #include <random>
 #include <stdexcept>
+#include <array>
 
 namespace poker {
 
@@ -23,11 +24,45 @@ namespace poker {
 		std::cout << "[Deck ctor] Создаю колоду на " << size << " карт\n";
 		m_cards.reserve(size);
 
+		constexpr std::array<Card::Suit, 4> SUITS{
+			Card::Suit::eHearts,
+			Card::Suit::eDiamonds,
+			Card::Suit::eClubs,
+			Card::Suit::eSpades
+		};
+
+		constexpr std::array<Card::Rank, 13> RANKS{
+			Card::Rank::eTwo,
+			Card::Rank::eThree,
+			Card::Rank::eFour,
+			Card::Rank::eFive,
+			Card::Rank::eSix,
+			Card::Rank::eSeven,
+			Card::Rank::eEight,
+			Card::Rank::eNine,
+			Card::Rank::eTen,
+			Card::Rank::eJack,
+			Card::Rank::eQueen,
+			Card::Rank::eKing,
+			Card::Rank::eAce
+		};
 		// Заполняем колоду первыми size картами (для демо — просто по одной масти)
-		for (std::size_t i = 0; i < size; i++) {
-			auto rank = static_cast<Card::Rank>((i % 13) + 2);
-			auto suit = static_cast<Card::Suit>(i / 13);
-			m_cards.emplace_back(suit, rank);
+		std::size_t created = 0;
+		for (const Card::Suit suit : SUITS)
+		{
+			for (const Card::Rank rank : RANKS)
+			{
+				if (created == size)
+				{
+					break;
+				}
+				m_cards.emplace_back(suit, rank);
+				++created;
+			}
+			if (created == size)
+			{
+				break;
+			}
 		}
 	}
 

@@ -1,28 +1,61 @@
-# Лабораторная работа 3. Часть 2 — C++ с умными указателями
+# Лабораторная работа 7 — C++
 
-Перевод проекта из ЛР 2 на умные указатели: `std::unique_ptr`,
-`std::shared_ptr`, `std::weak_ptr`. В проекте не осталось ни одного
-`new` и ни одного `delete`.
+Контейнеры STL, алгоритмы, представления `std::views`, `std::variant`,
+лямбда-функции и `std::function` в поле объекта.
+
+## Что реализовано
+
+| Требование | Где в проекте |
+|---|---|
+| `std::array` | `BLINDS` в `chips_utils.hpp`; `SUITS` и `RANKS` в `deck.cpp` |
+| `std::vector` | `std::vector<std::unique_ptr<BasePlayer>>` в `PlayerTable`; колода; ставки |
+| `std::list` | лист ожидания `m_waitlist` в `PlayerTable` |
+| `std::map` | выигрыши `m_winnings` в `PlayerTable` |
+| `std::span` | `Sum(std::span<const Chips>)` в `chips_utils.hpp` |
+| Базовый и производный классы в контейнере | `HumanPlayer` и `BotPlayer` в `PlayerTable<BasePlayer>` |
+| `min_element` / `max_element` | `PlayerWithMinStack` / `PlayerWithMaxStack` |
+| `find` / `find_if` | `IsWaiting` / `Find` |
+| `copy` / `copy_if` | копирование листа ожидания / `ActivePlayers` |
+| `remove` + `erase` | `std::erase` для листа ожидания |
+| `remove_if` + `erase` | `std::erase_if` в `RemoveBusted` |
+| `sort` | `SortByStackDescending`; `list::sort` в `SortWaitlist` |
+| `views::filter` / `views::transform` | вывод игроков с большим стеком в `main.cpp` |
+| `transform` | `Names` / `Stacks` |
+| `any_of` | `AnyBusted` |
+| `std::variant` + `std::visit` | `player_decision.hpp` |
+| Захваты лямбд | блок `Lambda captures` в `main.cpp` |
+| `[this]` | `CountAboveBigBlind` |
+| `std::function` в поле | `BetPolicy` в `bet_policy.hpp` |
+| Обобщённая лямбда | `printAll` в `main.cpp`; `TotalAmount` в `player_decision.hpp` |
 
 ## Структура
 
-- `card.hpp`, `card.cpp` — класс `Card` (без изменений из ЛР 2)
-- `deck.hpp`, `deck.cpp` — класс `Deck` (композиция `Card` по значению — не трогаем)
-- `game.hpp`, `game.cpp` — класс `Game` (поле `weak_ptr<Deck>` — агрегация)
-- `main.cpp` — демонстрации
-
-## Таблица владения
-
-| Где был указатель | Владелец | Заменяется на |
-|---|---|---|
-| `Game::m_deck` | Внешний код | `std::weak_ptr<Deck>` |
-| `main: Deck* sharedDeck` | `main` | `std::shared_ptr<Deck>` |
-| `main: Deck* heapDeck` | `main` | `std::unique_ptr<Deck>` |
-| `main: Card* cardArray` | `main` | `std::unique_ptr<Card[]>` |
-| `main: Card** cardPtrArray` | `main` | `std::unique_ptr<Card> shelf[2]` |
+- `card.hpp`, `card.cpp` — карта;
+- `deck.hpp`, `deck.cpp` — колода; сборка из `std::array` мастей и рангов;
+- `chips.hpp`, `chips.cpp` — фишки;
+- `chips_utils.hpp` — блайнды, `Sum(std::span<const Chips>)`;
+- `base_player.hpp`, `base_player.cpp` — база иерархии игроков;
+- `human_player.hpp`, `human_player.cpp` — человек;
+- `bot_player.hpp`, `bot_player.cpp` — бот;
+- `player_table.hpp` — контейнеры и алгоритмы над игроками;
+- `player_decision.hpp` — `std::variant` действий и `std::visit`;
+- `bet_policy.hpp` — поведение в поле `std::function`;
+- `main.cpp` — демонстрация всех требований ЛР 7.
 
 ## Сборка и запуск
 
+C++20, без `new` и `delete`, сборка из командной строки.
+
 ```bash
-g++ -std=c++17 *.cpp -o lab03cpp
-./lab03cpp
+cd CppVersion
+g++ -std=c++20 -Wall -Wextra *.cpp -o holdem_lab7
+./holdem_lab7
+```
+
+Для Windows PowerShell:
+
+```powershell
+cd CppVersion
+g++ -std=c++20 -Wall -Wextra *.cpp -o holdem_lab7.exe
+.\holdem_lab7.exe
+```
