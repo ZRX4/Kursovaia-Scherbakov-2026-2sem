@@ -1,0 +1,88 @@
+=== Lab 7 (Java): collections, streams and lambdas ===
+
+--- 1. array and List.subList ---
+small blind = 50 chips
+big blind   = 100 chips
+sum(BLINDS) = 150 chips
+sum(first 1) = 50 chips
+sum(bets) = 600 chips
+sum(first 2 bets) = 300 chips
+
+--- 2. ArrayList<BasePlayer> ---
+[HumanPlayer ctor] Ivan
+[HumanPlayer ctor] Petr
+[BotPlayer ctor] Alpha
+all.size() = 3
+humans after takeAll = 0
+bots after takeAll   = 0
+Players through BasePlayer:
+  Ivan [500] (Human)
+  Petr [0] (Human)
+  Alpha [1000] [Strategy:Tight] (Bot)
+
+--- 3. LinkedList: waitlist ---
+isWaiting(Petrov) = true
+Waitlist after sort: Kozlov Petrov Sidorova
+remove Kozlov = true
+remove Kozlov again = false
+waitlist size = 2
+waitlist copy size = 2
+
+--- 4. TreeMap: winnings ---
+Ivan winnings = 200 chips
+Kozlov winnings = 0 chips
+has Kozlov winnings = false
+Alpha: 300 chips
+Ivan: 200 chips
+
+--- 5. Stream API algorithms ---
+all.size() = 3
+all.totalStack() = 1500 chips
+anyBusted() = true
+find Petr: Petr [0] (Human)
+find by id 3: Alpha [1000] [Strategy:Tight] (Bot)
+max stack: Alpha [1000] [Strategy:Tight] (Bot)
+min stack: Petr [0] (Human)
+countAboveBigBlind() = 1
+names: Ivan, Petr, Alpha
+stacks: [500 chips, 0 chips, 1000 chips]
+active players (filter): 2
+  Ivan [500] (Human)
+  Alpha [1000] [Strategy:Tight] (Bot)
+rich names (>500): Alpha
+after sort by stack desc:
+  Alpha [1000] [Strategy:Tight] (Bot)
+  Ivan [500] (Human)
+  Petr [0] (Human)
+removed busted: 1
+all.size() after removal = 2
+anyBusted() after removal = false
+
+--- 6. sealed interface: player decisions ---
+fold
+check
+call
+raise 200 chips
+all-in 1000 chips
+total amount = 1200 chips
+before: fold
+after:  raise 300 chips
+raise amount = 200 chips
+
+--- 7. Lambda capture ---
+threshold = 500
+players above threshold = 1
+limit = 500, count = 1
+limit changed to 100, count = 2
+
+--- 8. BiFunction in a field ---
+aggressive policy: 200 chips
+passive policy: 100 chips
+AggressiveStrategy: 200
+PassiveStrategy: 100
+
+--- 9. Generic method ---
+50 chips; 100 chips; 
+Petrov; Sidorova; 
+Alpha; Ivan; 
+1000 chips; 500 chips; 
