@@ -1,0 +1,98 @@
+=== Lab 7: containers, algorithms and lambdas ===
+
+--- 1. std::array and std::span ---
+small blind = 50фишек
+big blind   = 100фишек
+Sum(BLINDS) = 150фишек
+Sum(first 1) = 50фишек
+Sum(bets) = 600фишек
+Sum(first 2 bets) = 300фишек
+
+--- 2. vector of unique_ptr<BasePlayer> ---
+[BasePlayer ctor] Ivan
+[HumanPlayer ctor] Ivan
+[BasePlayer ctor] Petr
+[HumanPlayer ctor] Petr
+[BasePlayer ctor] Alpha
+[BotPlayer ctor] Alpha
+all.Size() = 3
+humans after TakeAll = 0
+bots after TakeAll   = 0
+Players through BasePlayer&:
+  Ivan[500](Human)
+  Petr[0](Human)
+  Alpha [1000] [Strategy:Tight](Bot)
+
+--- 3. list: waitlist ---
+IsWaiting(Petrov) = true
+Waitlist after sort: Kozlov Petrov Sidorova 
+Remove Kozlov = true
+Remove Kozlov again = false
+Waitlist size = 2
+Waitlist copied with std::copy: 2
+
+--- 4. map: winnings ---
+Ivan winnings   = 200фишек
+Kozlov winnings = 0фишек
+Has Kozlov winnings = false
+Alpha: 300фишек
+Ivan: 200фишек
+
+--- 5. Algorithms ---
+all.Size() = 3
+all.TotalStack() = 1500фишек
+AnyBusted() = true
+Find Petr: Petr[0](Human)
+Find by id 3: Alpha [1000] [Strategy:Tight](Bot)
+Max stack: Alpha [1000] [Strategy:Tight](Bot)
+Min stack: Petr[0](Human)
+CountAboveBigBlind() = 1
+Names: Ivan Petr Alpha 
+Stacks: 500фишек 0фишек 1000фишек 
+Active players (copy_if): 2
+  Ivan[500](Human)
+  Alpha [1000] [Strategy:Tight](Bot)
+Rich names (>500): Alpha 
+After sort by stack desc: Alpha [1000] [Strategy:Tight](Bot) | Ivan[500](Human) | Petr[0](Human) | 
+[HumanPlayer dtor] Petr
+[BasePlayer dtor] Petr
+Removed busted: 1
+all.Size() after removal = 2
+AnyBusted() after removal = false
+
+--- 6. std::variant: player decisions ---
+fold
+check
+call
+raise 200 chips
+all-in 1000 chips
+Total amount = 1200фишек
+Before: fold
+After:  raise 300 chips
+get_if amount = 200фишек
+
+--- 7. Lambda captures ---
+threshold = 500
+by value:     1
+by reference: 1
+threshold changed to 100
+by value:     1
+by reference: 2
+CountAboveBigBlind() with [this] = 1
+mutable copy call = 1, outer counter = 0
+
+--- 8. std::function in a field ---
+aggressive policy:   200фишек
+passive policy:      100фишек
+AggressiveStrategy:  200
+PassiveStrategy:     100
+
+--- 9. Generic lambda ---
+50фишек; 100фишек; 
+Petrov; Sidorova; 
+Alpha; Ivan; 
+1000фишек; 500фишек; 
+[BotPlayer dtor] Alpha
+[BasePlayer dtor] Alpha
+[HumanPlayer dtor] Ivan
+[BasePlayer dtor] Ivan

@@ -31,6 +31,14 @@
 * `CppVersion/statistics.hpp` — концепт `Numeric` и шаблонная функция `Percent<T>`.
 * `CppVersion/base_player.hpp`, `CppVersion/base_player.cpp` — свободная функция `operator<<` для вывода иерархии через `BasePlayer&`.
 
+### Новые файлы ЛР 7 (C++)
+
+* `CppVersion/chips_utils.hpp` — `std::array` блайндов и `Sum(std::span<const Chips>)`.
+* `CppVersion/player_decision.hpp` — `std::variant` действий игрока и обработка через `std::visit`.
+* `CppVersion/bet_policy.hpp` — поведение в поле `std::function`.
+* `CppVersion/player_table.hpp` — `std::vector`, `std::list`, `std::map` и алгоритмы STL.
+* `CppVersion/main.cpp` — демонстрация контейнеров, алгоритмов, `std::variant`, лямбд и `std::function`.
+
 ---
 
 ## 🚀 Сборка и запуск
@@ -43,18 +51,18 @@
 cd CppVersion
 
 # Компиляция проекта
-g++ -std=c++20 -Wall -Wextra *.cpp -o holdem_lab6
+g++ -std=c++20 -Wall -Wextra *.cpp -o holdem_lab7
 
 # Запуск
-./holdem_lab6
+./holdem_lab7
 ```
 
 Для Windows PowerShell:
 
 ```powershell
 cd CppVersion
-g++ -std=c++20 -Wall -Wextra *.cpp -o holdem_lab6.exe
-.\holdem_lab6.exe
+g++ -std=c++20 -Wall -Wextra *.cpp -o holdem_lab7.exe
+.\holdem_lab7.exe
 ```
 
 ### Java (папка `JavaVersion`)
