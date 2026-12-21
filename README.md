@@ -39,17 +39,7 @@
 * `CppVersion/player_table.hpp` — `std::vector`, `std::list`, `std::map` и алгоритмы STL.
 * `CppVersion/main.cpp` — демонстрация контейнеров, алгоритмов, `std::variant`, лямбд и `std::function`.
 
-### Новые файлы ЛР 7 (Java)
 
-* `JavaVersion/src/ChipsUtils.java` — массив блайндов и `sum(List<Chips>)`.
-* `JavaVersion/src/PlayerDecision.java` — `sealed interface` действий игрока.
-* `JavaVersion/src/FoldAction.java`, `CheckAction.java`, `CallAction.java`, `RaiseAction.java`, `AllInAction.java` — `record`-варианты действий.
-* `JavaVersion/src/DecisionUtils.java` — обработка действий через `switch` по `sealed interface`.
-* `JavaVersion/src/BetPolicy.java` — поведение в поле `BiFunction`.
-* `JavaVersion/src/PlayerTable.java` — `ArrayList`, `LinkedList`, `TreeMap` и Stream API.
-* `JavaVersion/src/Main.java` — демонстрация коллекций, Stream API, `sealed interface`, лямбд и `BiFunction`.
-
----
 
 ## 🚀 Сборка и запуск
 
