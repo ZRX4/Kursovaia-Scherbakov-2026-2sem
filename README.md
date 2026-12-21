@@ -22,7 +22,7 @@
 Проект разделен на две независимые реализации одной и той же логики:
 
 * 📁 **`CppVersion/`** — реализация проекта на языке **C++ (стандарт C++20)**.
-* 📁 **`JavaVersion/`** — реализация проекта на языке **Java (JDK 11+)**.
+* 📁 **`JavaVersion/`** — реализация проекта на языке **Java (JDK 21+)**.
 
 ### Новые файлы ЛР 6 (C++)
 
@@ -39,7 +39,7 @@
 * `CppVersion/player_table.hpp` — `std::vector`, `std::list`, `std::map` и алгоритмы STL.
 * `CppVersion/main.cpp` — демонстрация контейнеров, алгоритмов, `std::variant`, лямбд и `std::function`.
 
----
+
 
 ## 🚀 Сборка и запуск
 
@@ -67,14 +67,23 @@ g++ -std=c++20 -Wall -Wextra *.cpp -o holdem_lab7.exe
 
 ### Java (папка `JavaVersion`)
 
-Для сборки потребуется **JDK 11+**.
+Для сборки потребуется **JDK 21+**: используются `sealed interface`, `record`
+и pattern matching в `switch`.
 
 ```bash
-cd JavaVersion
+cd JavaVersion/src
 
 # Компиляция проекта
-javac *.java
+javac -encoding UTF-8 *.java
 
 # Запуск
+java Main
+```
+
+Для Windows PowerShell:
+
+```powershell
+cd JavaVersion\src
+javac -encoding UTF-8 *.java
 java Main
 ```
