@@ -1,0 +1,132 @@
+<mxfile host="Electron">
+  <diagram name="Страница-1" id="0yP4RP-DO7aHkmCZjtym">
+    <mxGraphModel dx="746" dy="625" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" background="light-dark(#FFFFFF,#FFFFFF)" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="koNnNbZ_CxLqs38AIP-C-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#666666;strokeWidth=4;fontSize=13;fontColor=#333333;fillColor=#f5f5f5;verticalAlign=top;" value="&lt;font style=&quot;font-size: 19px;&quot;&gt;Техасский Покер&lt;/font&gt;" vertex="1">
+          <mxGeometry height="660" width="550" x="220" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="koNnNbZ_CxLqs38AIP-C-23" edge="1" parent="1" source="koNnNbZ_CxLqs38AIP-C-2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#314354;strokeWidth=2;fontSize=11;fontColor=light-dark(#5A626E, #949ba5);defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=none;endFill=0;endSize=7;exitX=1;exitY=0.3333333333333333;exitDx=0;exitDy=0;exitPerimeter=0;fillColor=#647687;" target="koNnNbZ_CxLqs38AIP-C-6" value="">
+          <mxGeometry relative="1" x="0.122" as="geometry">
+            <Array as="points">
+              <mxPoint x="200" y="521.7" />
+              <mxPoint x="200" y="521.7" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="koNnNbZ_CxLqs38AIP-C-24" edge="1" parent="1" source="koNnNbZ_CxLqs38AIP-C-2" style="rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#314354;strokeWidth=2;fontSize=11;fontColor=light-dark(#5A626E, #949ba5);defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=none;endFill=0;endSize=7;exitX=1;exitY=0.3333333333333333;exitDx=0;exitDy=0;exitPerimeter=0;fillColor=#647687;" target="koNnNbZ_CxLqs38AIP-C-8">
+          <mxGeometry relative="1" x="0.1353" as="geometry">
+            <Array as="points">
+              <mxPoint x="130" y="380" />
+            </Array>
+            <mxPoint x="100" y="520" as="sourcePoint" />
+            <mxPoint x="190" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="koNnNbZ_CxLqs38AIP-C-2" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;labelPerimeter=1;strokeColor=#666666;strokeWidth=1;fontSize=13;fontColor=light-dark(#000000,#000000);fillColor=#f5f5f5;" value="Игрок" vertex="1">
+          <mxGeometry height="110" width="60" x="30" y="485" as="geometry" />
+        </mxCell>
+        <mxCell id="koNnNbZ_CxLqs38AIP-C-5" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;strokeColor=#666666;strokeWidth=1;fontSize=8;fontColor=light-dark(#000000,#000000);fillColor=#f5f5f5;verticalAlign=top;" value="Сыграть раздачу" vertex="1">
+          <mxGeometry height="80" width="120" x="240" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="koNnNbZ_CxLqs38AIP-C-6" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;strokeColor=#666666;strokeWidth=1;fontSize=10;fontColor=light-dark(#000000,#000000);fillColor=#f5f5f5;align=center;verticalAlign=top;" value="Сделать ход" vertex="1">
+          <mxGeometry height="80" width="120" x="240" y="485" as="geometry" />
+        </mxCell>
+        <mxCell id="koNnNbZ_CxLqs38AIP-C-7" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;strokeColor=#666666;strokeWidth=1;fontSize=13;fontColor=light-dark(#000000,#000000);fillColor=#f5f5f5;" value="Посмотреть состяние стола" vertex="1">
+          <mxGeometry height="80" width="120" x="240" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="koNnNbZ_CxLqs38AIP-C-8" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;strokeColor=#666666;strokeWidth=1;fontSize=13;fontColor=light-dark(#000000,#000000);fillColor=#f5f5f5;" value="Начать игру" vertex="1">
+          <mxGeometry height="80" width="120" x="240" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="koNnNbZ_CxLqs38AIP-C-9" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;strokeColor=#666666;strokeWidth=1;fontSize=13;fontColor=light-dark(#000000,#000000);fillColor=#f5f5f5;" value="Оценить комбинацию" vertex="1">
+          <mxGeometry height="80" width="120" x="240" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="koNnNbZ_CxLqs38AIP-C-10" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;strokeColor=#666666;strokeWidth=1;fontSize=13;fontColor=light-dark(#000000,#000000);fillColor=#f5f5f5;" value="Завершить игру" vertex="1">
+          <mxGeometry height="80" width="120" x="240" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="koNnNbZ_CxLqs38AIP-C-11" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;strokeColor=#666666;strokeWidth=1;fontSize=13;fontColor=light-dark(#000000,#000000);fillColor=#f5f5f5;" value="Пойти олл-ин" vertex="1">
+          <mxGeometry height="80" width="120" x="630" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="koNnNbZ_CxLqs38AIP-C-12" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;strokeColor=#666666;strokeWidth=1;fontSize=13;fontColor=light-dark(#000000,#000000);fillColor=#f5f5f5;" value="Разделить банк" vertex="1">
+          <mxGeometry height="80" width="120" x="630" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="koNnNbZ_CxLqs38AIP-C-25" edge="1" parent="1" source="koNnNbZ_CxLqs38AIP-C-2" style="rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#314354;strokeWidth=2;fontSize=11;fontColor=light-dark(#5A626E, #949ba5);defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=none;endFill=0;endSize=7;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.3333333333333333;exitDx=0;exitDy=0;exitPerimeter=0;fillColor=#647687;" target="koNnNbZ_CxLqs38AIP-C-5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="160" y="434" />
+            </Array>
+            <mxPoint x="100" y="524" as="sourcePoint" />
+            <mxPoint x="252" y="400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="koNnNbZ_CxLqs38AIP-C-26" edge="1" parent="1" source="koNnNbZ_CxLqs38AIP-C-2" style="rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#314354;strokeWidth=2;fontSize=11;fontColor=light-dark(#5A626E, #949ba5);defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=none;endFill=0;endSize=7;exitX=1;exitY=0.3333333333333333;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fillColor=#647687;" target="koNnNbZ_CxLqs38AIP-C-7" value="">
+          <mxGeometry relative="1" x="0.1156" as="geometry">
+            <Array as="points">
+              <mxPoint x="120" y="580" />
+            </Array>
+            <mxPoint x="100" y="612" as="sourcePoint" />
+            <mxPoint x="250" y="615" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="koNnNbZ_CxLqs38AIP-C-27" edge="1" parent="1" source="koNnNbZ_CxLqs38AIP-C-2" style="rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#314354;strokeWidth=2;fontSize=11;fontColor=light-dark(#5A626E, #949ba5);defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=none;endFill=0;endSize=7;exitX=1;exitY=0.3333333333333333;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fillColor=#647687;" target="koNnNbZ_CxLqs38AIP-C-9" value="">
+          <mxGeometry relative="1" x="0.4924" as="geometry">
+            <Array as="points">
+              <mxPoint x="120" y="670" />
+            </Array>
+            <mxPoint x="90" y="707" as="sourcePoint" />
+            <mxPoint x="240" y="710" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="koNnNbZ_CxLqs38AIP-C-28" edge="1" parent="1" source="koNnNbZ_CxLqs38AIP-C-2" style="rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#314354;strokeWidth=2;fontSize=11;fontColor=light-dark(#5A626E, #949ba5);defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=none;endFill=0;endSize=7;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.3333333333333333;exitDx=0;exitDy=0;exitPerimeter=0;fillColor=#647687;" target="koNnNbZ_CxLqs38AIP-C-10" value="">
+          <mxGeometry relative="1" x="0.7053" as="geometry">
+            <Array as="points">
+              <mxPoint x="110" y="750" />
+            </Array>
+            <mxPoint x="80" y="690" as="sourcePoint" />
+            <mxPoint x="240" y="850" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="koNnNbZ_CxLqs38AIP-C-30" edge="1" parent="1" source="koNnNbZ_CxLqs38AIP-C-6" style="endArrow=none;html=1;rounded=1;strokeColor=light-dark(#8A94A6, #676f7f);strokeWidth=1.25;fontSize=11;fontColor=light-dark(#5A626E, #949ba5);defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;exitX=0.055;exitY=0.267;exitDx=0;exitDy=0;entryX=0.945;entryY=0.262;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;" target="koNnNbZ_CxLqs38AIP-C-6" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="320" y="500" as="sourcePoint" />
+            <mxPoint x="370" y="450" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="koNnNbZ_CxLqs38AIP-C-34" edge="1" parent="1" style="endArrow=none;html=1;rounded=1;strokeColor=light-dark(#8A94A6, #676f7f);strokeWidth=1.25;fontSize=11;fontColor=light-dark(#5A626E, #949ba5);defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;exitX=0.055;exitY=0.267;exitDx=0;exitDy=0;entryX=0.945;entryY=0.262;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="247" y="410" as="sourcePoint" />
+            <mxPoint x="353" y="410" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="koNnNbZ_CxLqs38AIP-C-35" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;spacing=3;fontSize=10;fontColor=light-dark(#000000,#000000);" value="extension point: определение победителя" vertex="1">
+          <mxGeometry height="30" width="100" x="270" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="koNnNbZ_CxLqs38AIP-C-41" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;strokeColor=#B09500;strokeWidth=1;fontSize=12;fontColor=#000000;fillColor=#e3c800;size=13;align=left;" value="&lt;div style=&quot;line-height: 40%;&quot;&gt;&lt;div&gt;&lt;span style=&quot;font-family: monospace; line-height: 40%;&quot;&gt;&lt;font style=&quot;font-size: 8px;&quot;&gt;condition: {у нескольких игроков равные по силе комбинации}&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-family: monospace; line-height: 40%;&quot;&gt;&lt;font style=&quot;font-size: 8px;&quot;&gt;extension point: определение победителя&amp;nbsp;&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="40" width="230" x="394" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="koNnNbZ_CxLqs38AIP-C-42" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;strokeColor=#B09500;strokeWidth=1;fontSize=12;fontColor=#000000;fillColor=#e3c800;size=13;align=left;" value="&lt;div style=&quot;line-height: 40%;&quot;&gt;&lt;div&gt;&lt;span style=&quot;font-family: monospace; line-height: 40%;&quot;&gt;&lt;font style=&quot;font-size: 8px;&quot;&gt;condition: {ставка превышает стек}&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-family: monospace; line-height: 40%;&quot;&gt;&lt;font style=&quot;font-size: 8px;&quot;&gt;extension point: объявление ставки&amp;nbsp;&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="178" x="394" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="koNnNbZ_CxLqs38AIP-C-44" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;spacing=3;fontSize=10;fontColor=light-dark(#000000,#000000);" value="extension point: объявление ставки" vertex="1">
+          <mxGeometry height="30" width="100" x="260" y="515" as="geometry" />
+        </mxCell>
+        <mxCell id="8xUYXqKmBz_yCklk4tNl-1" edge="1" parent="1" source="koNnNbZ_CxLqs38AIP-C-12" style="html=1;verticalAlign=bottom;labelBackgroundColor=none;endArrow=open;endFill=0;dashed=1;rounded=0;strokeColor=#6F0000;strokeWidth=1.25;fontSize=11;fontColor=light-dark(#3333FF,#3333FF);defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fillColor=#a20025;curved=0;" target="koNnNbZ_CxLqs38AIP-C-5" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" width="160" x="0.0283" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points" />
+            <mxPoint x="405" y="435" as="sourcePoint" />
+            <mxPoint x="565" y="435" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8xUYXqKmBz_yCklk4tNl-2" edge="1" parent="1" source="koNnNbZ_CxLqs38AIP-C-11" style="html=1;verticalAlign=bottom;labelBackgroundColor=none;endArrow=open;endFill=0;dashed=1;rounded=0;strokeColor=#6F0000;strokeWidth=1.25;fontSize=11;fontColor=light-dark(#3333FF,#3333FF);defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fillColor=#a20025;curved=0;" target="koNnNbZ_CxLqs38AIP-C-44" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" width="160" x="-0.037" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="639" y="575" as="sourcePoint" />
+            <mxPoint x="351" y="617" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
