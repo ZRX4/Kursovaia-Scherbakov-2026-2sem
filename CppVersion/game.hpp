@@ -1,43 +1,44 @@
 #pragma once
 
-#include "deck.hpp"
-#include <memory>
+#include "combination.hpp"
+#include "console_ui.hpp"
+#include "table.hpp"
+
 #include <string>
-#include <string_view>
+#include <vector>
 
 namespace poker {
 
     class Game {
     public:
-        static constexpr int MAX_PLAYERS = 5;
+        Game();
+
+        void Run();
 
     private:
-        std::string         m_name;
-        std::weak_ptr<Deck> m_deck;   // агрегаци€: наблюдатель, не владелец
-        int                 m_playerCount{ 0 };
-        int                 m_roundNumber{ 0 };
+        Table m_table;
+        ConsoleUI m_ui;
+        std::vector<std::string> m_log;
+        std::string m_menuMessage;
 
-    public:
-        //  принимаем const shared_ptr& Ч не увеличиваем счЄтчик
-        Game(std::string_view name,
-            const std::shared_ptr<Deck>& deck,
-            int playerCount);
-        ~Game();
+        int m_handNumber{ 0 };
+        int m_dealerIndex{ -1 };
 
-        Game(const Game&) = delete;
-        Game(Game&&) = delete;
-        Game& operator=(const Game&) = delete;
-        Game& operator=(Game&&) = delete;
+        void RunSession(int startingStack);
+        void SetupPlayers(int startingStack);
+        int AskStartingStack();
+        void PlayHand();
+        void PlayBettingRound();
+        bool ValidateAction(int seat, const Action& action, std::string& error) const;
+        void ApplyAction(int seat, const Action& action);
+        void ResetOthersActed(int actorSeat);
+        void FinalizeHand();
+        bool ContinueSession();
+        void WaitForMainMenu();
 
-        [[nodiscard]] const std::string& GetName()        const { return m_name; }
-        [[nodiscard]] int                GetPlayerCount() const { return m_playerCount; }
-        [[nodiscard]] int                GetRoundNumber() const { return m_roundNumber; }
-
-        void StartNewHand();
-        void EndRound();
-        void PrintStatus() const;
-
-        [[nodiscard]] bool HasDeck() const;
+        void Log(const std::string& message);
+        void Draw(bool revealAll = false, int timerSeat = -1, int timer = -1,
+            const std::string& prompt = "");
     };
 
 } // namespace poker

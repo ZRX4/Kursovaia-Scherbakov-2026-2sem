@@ -1,85 +1,146 @@
 #include "base_player.hpp"
-#include <iostream>
+
+#include <algorithm>
+#include <ostream>
+#include <utility>
 
 BasePlayer::BasePlayer(std::string_view name, int stack)
-	: m_nickname{ std::make_shared<std::string>(name) }
-	, m_isDealer{ false }
-	, m_name{ name }
-	, m_id{ NextId() }
-	, m_stack{ stack }
+    : m_nickname{ std::make_shared<std::string>(name) }
+    , m_isDealer{ false }
+    , m_name{ name }
+    , m_id{ NextId() }
+    , m_stack{ stack }
 {
-	std::cout << "[BasePlayer ctor] " << GetName() << "\n";
 }
 
 BasePlayer::BasePlayer(const BasePlayer& other)
-	: m_nickname{ std::make_shared<std::string>(*other.m_nickname) }
-	, m_isDealer{ other.m_isDealer }
-	, m_name{ other.m_name }
-	, m_id{ NextId() }
-	, m_stack{ other.m_stack }
+    : m_nickname{ std::make_shared<std::string>(*other.m_nickname) }
+    , m_isDealer{ other.m_isDealer }
+    , m_name{ other.m_name }
+    , m_id{ NextId() }
+    , m_stack{ other.m_stack }
+    , m_hand{ other.m_hand }
+    , m_currentBetInRound{ other.m_currentBetInRound }
+    , m_inHand{ other.m_inHand }
+    , m_folded{ other.m_folded }
+    , m_allIn{ other.m_allIn }
+    , m_acted{ other.m_acted }
 {
-	std::cout << "[BasePlayer copy ctor] " << m_name << "\n";
 }
 
-
-BasePlayer& BasePlayer::operator=(const BasePlayer& other) 
+BasePlayer& BasePlayer::operator=(const BasePlayer& other)
 {
-	if (this == &other) 
-	{
-		return *this;
-	}
+    if (this == &other)
+    {
+        return *this;
+    }
 
-	m_name = other.m_name;
+    m_name = other.m_name;
     m_stack = other.m_stack;
     m_isDealer = other.m_isDealer;
+    m_hand = other.m_hand;
+    m_currentBetInRound = other.m_currentBetInRound;
+    m_inHand = other.m_inHand;
+    m_folded = other.m_folded;
+    m_allIn = other.m_allIn;
+    m_acted = other.m_acted;
+    m_nickname = std::make_shared<std::string>(*other.m_nickname);
 
-	m_nickname = std::make_shared<std::string>(*other.m_nickname);
-	
-	return *this;
+    return *this;
 }
 
 std::string_view BasePlayer::GetName() const { return m_name; }
 int BasePlayer::GetStack() const { return m_stack; }
 int BasePlayer::GetId() const { return m_id; }
 bool BasePlayer::IsDealer() const { return m_isDealer; }
-std::shared_ptr<std::string>BasePlayer::GetNickname() const { return m_nickname; }
+std::shared_ptr<std::string> BasePlayer::GetNickname() const { return m_nickname; }
 
 void BasePlayer::SitDown(BasePlayer& other) const
 {
-
-	std::cout << "  [this] " << GetName() << " садится за стол к " << other.GetName() << "\n";
-
+    (void)other;
 }
 
 std::string BasePlayer::Header() const
 {
-	return(m_name + "[" + std::to_string(m_stack) + "]");
+    return m_name + "[" + std::to_string(m_stack) + "]";
 }
 
 std::string BasePlayer::Describe() const
 {
-	if (m_isDealer) {
-		return(Header() + " dealer");
-	}
-	return Header();
+    if (m_isDealer)
+    {
+        return Header() + " dealer";
+    }
+    return Header();
 }
 
-int BasePlayer::NextId() 
+int BasePlayer::NextId()
 {
-	return ++s_lastId;
+    return ++s_lastId;
 }
 
 void BasePlayer::SetStrategy(std::unique_ptr<IBettingStrategy> strategy)
 {
-	m_strategy = std::move(strategy);
+    m_strategy = std::move(strategy);
 }
 
-BasePlayer::~BasePlayer() 
+BasePlayer::~BasePlayer() = default;
+
+void BasePlayer::ResetForHand()
 {
-	std::cout << "[BasePlayer dtor] " << m_name << "\n";
+    m_hand.Clear();
+    m_currentBetInRound = 0;
+    m_folded = false;
+    m_allIn = false;
+    m_acted = false;
+    m_inHand = m_stack > 0;
+}
+
+void BasePlayer::AddHoleCard(const poker::Card& card)
+{
+    m_hand.AddCard(card);
+}
+
+void BasePlayer::SetStack(int stack)
+{
+    m_stack = stack;
+}
+
+void BasePlayer::AddChips(int amount)
+{
+    if (amount > 0)
+    {
+        m_stack += amount;
+    }
+}
+
+void BasePlayer::RemoveChips(int amount)
+{
+    if (amount > 0)
+    {
+        m_stack = std::max(0, m_stack - amount);
+    }
+}
+
+void BasePlayer::SetInHand(bool value) { m_inHand = value; }
+void BasePlayer::SetFolded(bool value) { m_folded = value; }
+void BasePlayer::SetAllIn(bool value) { m_allIn = value; }
+void BasePlayer::SetActed(bool value) { m_acted = value; }
+
+void BasePlayer::SetCurrentBetInRound(int value)
+{
+    m_currentBetInRound = std::max(0, value);
+}
+
+void BasePlayer::AddCurrentBet(int amount)
+{
+    if (amount > 0)
+    {
+        m_currentBetInRound += amount;
+    }
 }
 
 std::ostream& operator<<(std::ostream& out, const BasePlayer& player)
 {
-	return out << player.Describe();
+    return out << player.Describe();
 }
