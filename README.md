@@ -71,19 +71,22 @@ g++ -std=c++20 -Wall -Wextra *.cpp -o holdem_lab7.exe
 и pattern matching в `switch`.
 
 ```bash
-cd JavaVersion/src
+cd JavaVersion
 
 # Компиляция проекта
-javac -encoding UTF-8 *.java
+javac -encoding UTF-8 src/*.java -d out
 
-# Запуск
-java Main
+# Запуск курсовой игры
+java -Dstdout.encoding=UTF-8 -cp out Main
+
+# Демонстрация ЛР 7
+java -Dstdout.encoding=UTF-8 -cp out Lab7Demo
 ```
 
 Для Windows PowerShell:
 
 ```powershell
-cd JavaVersion\src
-javac -encoding UTF-8 *.java
-java Main
+cd JavaVersion
+javac -encoding UTF-8 src/*.java -d out
+java "-Dstdout.encoding=UTF-8" -cp out Main
 ```

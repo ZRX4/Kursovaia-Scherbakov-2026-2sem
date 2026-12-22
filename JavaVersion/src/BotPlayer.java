@@ -1,14 +1,9 @@
-public class BotPlayer extends BasePlayer 
-{
-    private String strategyName;
+public class BotPlayer extends BasePlayer {
+    private final String strategyName;
 
-
-    public BotPlayer(String name, int stack,String strategy) 
-    {
-        super(name,stack);
-        this.strategyName=strategy;
-
-        System.out.println("[BotPlayer ctor] " + getName());
+    public BotPlayer(String name, int stack, String strategyName) {
+        super(name, stack);
+        this.strategyName = strategyName;
     }
 
     @Override
@@ -17,19 +12,20 @@ public class BotPlayer extends BasePlayer
     }
 
     @Override
-    public String decideAction()
-    {
-        if (getStrategy() != null) {
-            int bet = getStrategy().calculateBet(50, getStack());
-            return "bet " + bet;
-        }
-        return "fold";
+    public String decideAction() {
+        return getStrategy() != null ? "bet" : "fold";
     }
 
     @Override
-    public BasePlayer clone()
-    {
+    public BasePlayer clone() {
         return new BotPlayer(getName(), getStack(), strategyName);
     }
 
+    @Override
+    public PlayerDecision chooseAction(Table table) {
+        if (getStrategy() != null) {
+            return getStrategy().chooseAction(this, table);
+        }
+        return new FoldAction();
+    }
 }

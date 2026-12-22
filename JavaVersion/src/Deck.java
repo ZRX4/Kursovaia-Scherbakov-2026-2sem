@@ -5,7 +5,7 @@ import java.util.Random;
 
 public class Deck {
     public static final int STANDARD_DECK_SIZE = 52;
-    public static final int DEMO_DECK_SIZE = 5;
+    public static final int DEMO_DECK_SIZE = 52;
 
     private static final Rank[] ALL_RANKS = {
         Rank.TWO, Rank.THREE, Rank.FOUR, Rank.FIVE, Rank.SIX, Rank.SEVEN,
@@ -16,29 +16,31 @@ public class Deck {
         Suit.HEARTS, Suit.DIAMONDS, Suit.CLUBS, Suit.SPADES
     };
 
-    private final List<Card> cards;   // ← карты «внутри» колоды
+    private final List<Card> cards = new ArrayList<>();
+    private final Random random = new Random();
     private int nextToDeal;
 
     public Deck(int size) {
         if (!isValidSize(size)) {
-            System.err.println("[Deck] Неверный размер колоды: " + size
-                    + ". Использую " + STANDARD_DECK_SIZE);
             size = STANDARD_DECK_SIZE;
         }
-        System.out.println("[Deck ctor] Создаю колоду на " + size + " карт");
 
-        this.cards = new ArrayList<>();
-        this.nextToDeal = 0;
-
-        for (int i = 0; i < size; i++) {
-            Suit suit = ALL_SUITS[(i / ALL_RANKS.length) % ALL_SUITS.length];
-            Rank rank = ALL_RANKS[i % ALL_RANKS.length];
-            cards.add(new Card(suit, rank));   // ← СОЗДАЁМ карты ВНУТРИ колоды
+        for (Suit suit : ALL_SUITS) {
+            for (Rank rank : ALL_RANKS) {
+                if (cards.size() >= size) {
+                    break;
+                }
+                cards.add(new Card(suit, rank));
+            }
+            if (cards.size() >= size) {
+                break;
+            }
         }
+        this.nextToDeal = 0;
     }
 
     public Deck() {
-        this(DEMO_DECK_SIZE);
+        this(STANDARD_DECK_SIZE);
     }
 
     private static boolean isValidSize(int size) {
@@ -46,18 +48,16 @@ public class Deck {
     }
 
     public void shuffle() {
-        Collections.shuffle(cards, new Random());
+        Collections.shuffle(cards, random);
         nextToDeal = 0;
-        System.out.println("[Deck] Перемешано");
     }
 
     public Card dealOne() {
         if (nextToDeal >= cards.size()) {
-            System.err.println("[Deck] Колода пуста! Возвращаю пустую карту");
             return new Card(Suit.UNKNOWN, Rank.UNKNOWN);
         }
         Card original = cards.get(nextToDeal++);
-        return new Card(original.getSuit(), original.getRank());   // копия
+        return new Card(original.getSuit(), original.getRank());
     }
 
     public void reset() {
@@ -69,9 +69,8 @@ public class Deck {
     public int getRemaining() { return cards.size() - nextToDeal; }
 
     public void printAll() {
-        System.out.print("[Deck] Содержимое: ");
-        for (Card c : cards) {
-            System.out.print(c + " ");
+        for (Card card : cards) {
+            System.out.print(card + " ");
         }
         System.out.println();
     }
