@@ -24,22 +24,6 @@
 * 📁 **`CppVersion/`** — реализация проекта на языке **C++ (стандарт C++20)**.
 * 📁 **`JavaVersion/`** — реализация проекта на языке **Java (JDK 21+)**.
 
-### Новые файлы ЛР 6 (C++)
-
-* `CppVersion/chips.hpp`, `CppVersion/chips.cpp` — значимый класс `Chips`; перегрузка `+`, `+=`, `*`, `*=`, `==`, `<=>`, friend-функция `operator<<`.
-* `CppVersion/player_table.hpp` — шаблонный класс `PlayerTable<T>` с ограничением `std::derived_from<T, BasePlayer>`, перегрузкой `Find` и шаблонным методом `TakeAll<U>`.
-* `CppVersion/statistics.hpp` — концепт `Numeric` и шаблонная функция `Percent<T>`.
-* `CppVersion/base_player.hpp`, `CppVersion/base_player.cpp` — свободная функция `operator<<` для вывода иерархии через `BasePlayer&`.
-
-### Новые файлы ЛР 7 (C++)
-
-* `CppVersion/chips_utils.hpp` — `std::array` блайндов и `Sum(std::span<const Chips>)`.
-* `CppVersion/player_decision.hpp` — `std::variant` действий игрока и обработка через `std::visit`.
-* `CppVersion/bet_policy.hpp` — поведение в поле `std::function`.
-* `CppVersion/player_table.hpp` — `std::vector`, `std::list`, `std::map` и алгоритмы STL.
-* `CppVersion/main.cpp` — демонстрация контейнеров, алгоритмов, `std::variant`, лямбд и `std::function`.
-
-
 
 ## 🚀 Сборка и запуск
 
@@ -50,19 +34,17 @@
 ```bash
 cd CppVersion
 
-# Компиляция проекта
-g++ -std=c++20 -Wall -Wextra *.cpp -o holdem_lab7
-
-# Запуск
-./holdem_lab7
+g++ -std=c++20 -Wall -Wextra *.cpp -o holdem_coursework
+chcp 65001
+./holdem_coursework
 ```
 
 Для Windows PowerShell:
 
 ```powershell
-cd CppVersion
-g++ -std=c++20 -Wall -Wextra *.cpp -o holdem_lab7.exe
-.\holdem_lab7.exe
+g++ -std=c++20 -Wall -Wextra *.cpp -o holdem_coursework
+chcp 65001
+./holdem_coursework
 ```
 
 ### Java (папка `JavaVersion`)
@@ -73,14 +55,8 @@ g++ -std=c++20 -Wall -Wextra *.cpp -o holdem_lab7.exe
 ```bash
 cd JavaVersion
 
-# Компиляция проекта
-javac -encoding UTF-8 src/*.java -d out
-
-# Запуск курсовой игры
-java -Dstdout.encoding=UTF-8 -cp out Main
-
-# Демонстрация ЛР 7
-java -Dstdout.encoding=UTF-8 -cp out Lab7Demo
+javac -encoding UTF-8 src/*.java -d out 
+java -Dstdout.encoding=UTF-8 -cp out Main 
 ```
 
 Для Windows PowerShell:
