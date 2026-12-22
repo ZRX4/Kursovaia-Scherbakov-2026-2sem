@@ -1,14 +1,24 @@
 # Курсовой проект: Техасский Холдем (Java Edition)
 
-Это Java-версия консольного симулятора спортивного Техасского Холдема, созданная в рамках лабораторных работ по курсу ООП (Лаб. 3–7).
+Java-версия консольного симулятора спортивного Техасского Холдема: один человек и четыре бота, блайнды, четыре раунда торговли, оценка комбинаций, основной и побочные банки, вскрытие и возврат в главное меню.
 
 ## Требования
-* **JDK 21 или новее** — для ЛР 7 используются `sealed interface`, `record` и pattern matching в `switch`. Проект проверен на JDK 25.
-* Проверить наличие: `java -version` и `javac -version`.
+* **JDK 21 или новее** — используются `sealed interface`, `record`, pattern matching в `switch`, Stream API.
+* Проверено на JDK 25.
 
 ## Структура проекта
-* `src/` — исходный код (классы `Card`, `Deck`, `Game`, иерархия игроков, `Chips`, `PlayerTable`, `Percent` и демонстрация).
-* `src/Main.java` — точка входа в программу и демонстрация ЛР 7.
+* `src/Main.java` — запуск курсовой игры (`new Game().run()`).
+* `src/Game.java` — управление сессией, меню, раздачами, торговлей, вскрытием и распределением банка.
+* `src/ConsoleUI.java` — отрисовка стола и меню в ANSI-терминале.
+* `src/Table.java`, `src/BettingStage.java` — стол, игроки, колода, банк, блайнды, очередь хода.
+* `src/BasePlayer.java`, `src/HumanPlayer.java`, `src/BotPlayer.java` — иерархия игроков.
+* `src/BettingStrategy.java`, `src/BotEvaluator.java`, `src/AggressiveStrategy.java`, `src/PassiveStrategy.java` — стратегии ботов.
+* `src/Card.java`, `src/Suit.java`, `src/Rank.java`, `src/Deck.java`, `src/Hand.java` — карты, колода и рука.
+* `src/Combination.java`, `src/HandCategory.java` — оценка и сравнение комбинаций.
+* `src/Bank.java`, `src/SidePot.java` — взносы, возврат ставок и побочные банки.
+* `src/PlayerDecision.java` и записи `FoldAction`, `CheckAction`, `CallAction`, `RaiseAction`, `AllInAction`, `InvalidAction` — действия игрока через `sealed interface` и `record`.
+* `src/Lab7Demo.java` — прежняя демонстрация коллекций, Stream API, `sealed interface`, лямбд и `BiFunction` (лабораторная №7).
+* `src/PlayerTable.java`, `src/Chips.java`, `src/ChipsUtils.java`, `src/BetPolicy.java` и другие — вспомогательные классы лабораторных работ; остаются в проекте и компилируются.
 
 ## Сборка и запуск
 
@@ -20,16 +30,17 @@ chcp 65001
 # Компиляция исходников в папку out
 javac -encoding UTF-8 src/*.java -d out
 
-# Запуск программы
+# Запуск курсовой игры
 java -Dstdout.encoding=UTF-8 -cp out Main
+
+# Запуск демонстрации ЛР 7 (по желанию)
+java -Dstdout.encoding=UTF-8 -cp out Lab7Demo
 ```
 
-Можно и без папки `out`:
+Команды хода человека:
 
-```bash
-cd JavaVersion/src
-javac -encoding UTF-8 *.java
-java Main
+```text
+fold | check | call | raise <итоговая ставка раунда> | allin
 ```
 
 ---
@@ -64,19 +75,19 @@ java Main
 | `std::vector` | `ArrayList` | `PlayerTable.players`, `Deck.cards` |
 | `std::list` | `LinkedList` | `PlayerTable.waitlist` |
 | `std::map` | `TreeMap` | `PlayerTable.winnings` |
-| `std::span` | `List.subList` | `Main`, `ChipsUtils.sum` |
+| `std::span` | `List.subList` | `Lab7Demo`, `ChipsUtils.sum` |
 | `min_element` / `max_element` | `stream().min/max` | `PlayerTable.playerWithMinStack/MaxStack` |
 | `find` / `find_if` | `stream().filter().findFirst()` | `PlayerTable.find` |
-| `copy` / `copy_if` | `new ArrayList<>(...)`, `stream().filter().toList()` | `Main`, `PlayerTable.activePlayers` |
+| `copy` / `copy_if` | `new ArrayList<>(...)`, `stream().filter().toList()` | `Lab7Demo`, `PlayerTable.activePlayers` |
 | `remove` / `remove_if` | `removeIf` | `PlayerTable.removeBusted`, `removeFromWaitlist` |
 | `sort` | `List.sort(Comparator)` | `PlayerTable.sortByStackDescending`, `sortWaitlist` |
-| `views::filter` | `stream().filter` | `Main` |
+| `views::filter` | `stream().filter` | `Lab7Demo` |
 | `transform` / `views::transform` | `stream().map` | `PlayerTable.names`, `stacks` |
 | `any_of` | `stream().anyMatch` | `PlayerTable.anyBusted` |
 | `std::variant` + `std::visit` | `sealed interface` + `record` + `switch` | `PlayerDecision`, `DecisionUtils` |
-| лямбда | лямбда-выражение | `PlayerTable`, `Main` |
+| лямбда | лямбда-выражение | `PlayerTable`, `Lab7Demo` |
 | `std::function` в поле | `BiFunction` в поле | `BetPolicy` |
-| обобщённая лямбда | обобщённый метод | `Main.printAll` |
+| обобщённая лямбда | обобщённый метод | `Lab7Demo.printAll` |
 
 ### Новые файлы ЛР 7
 
@@ -86,7 +97,7 @@ java Main
 * `src/DecisionUtils.java` — обработка действий через `switch` по `sealed interface`.
 * `src/BetPolicy.java` — поведение в поле `BiFunction`.
 * `src/PlayerTable.java` — `ArrayList`, `LinkedList`, `TreeMap` и Stream API.
-* `src/Main.java` — демонстрация коллекций, Stream API, `sealed interface`, лямбд и `BiFunction`.
+* `src/Lab7Demo.java` — демонстрация коллекций, Stream API, `sealed interface`, лямбд и `BiFunction`.
 
 ### Особенности Java
 

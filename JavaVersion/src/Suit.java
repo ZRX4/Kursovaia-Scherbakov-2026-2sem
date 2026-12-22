@@ -10,4 +10,14 @@ public enum Suit {
             default:       return "?";
         }
     }
+
+    public String getSymbol() {
+        switch (this) {
+            case HEARTS:   return "♥";
+            case DIAMONDS: return "♦";
+            case CLUBS:    return "♣";
+            case SPADES:   return "♠";
+            default:       return "?";
+        }
+    }
 }
