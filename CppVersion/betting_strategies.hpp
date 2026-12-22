@@ -1,22 +1,19 @@
 #pragma once
-#include "i_betting_strategy.hpp"
-#include <algorithm>
 
-class AggressiveStrategy : public IBettingStrategy
+#include "i_betting_strategy.hpp"
+
+class AggressiveStrategy final : public IBettingStrategy
 {
 public:
-	int CalculateBet(int currentBet, int stack) const override
-	{
-		return std::min(currentBet * 2, stack); // удваивает или вабанк
-	}
-
+    poker::Action ChooseAction(const BasePlayer& player,
+        const poker::Table& table) const override;
+    std::string Name() const override;
 };
 
-class PassiveStrategy : public IBettingStrategy
+class PassiveStrategy final : public IBettingStrategy
 {
 public:
-	int CalculateBet(int currentBet, int) const override
-	{
-		return currentBet; // ѕросто коллирует
-	}
+    poker::Action ChooseAction(const BasePlayer& player,
+        const poker::Table& table) const override;
+    std::string Name() const override;
 };
